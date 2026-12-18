@@ -6,10 +6,16 @@ Aquí encontrarás:
 
 - El plan de estudios recomendado por la Facultad de Ciencias Exactas y Naturales de la Universidad de Buenos Aires para la Licenciatura en Ciencias de la Computación, obtenido directamente de [aquí](https://computacion.dc.uba.ar/plan-de-estudios-2023/). Este plan fue actualizado en el año 2023
 - Las materias que cursé, las que estoy cursando, las que me quedan pendientes y las que tengo habilitadas para cursar
+- Distinción y seguimiento del título intermedio (Bachiller) y la Licenciatura
+- Mapa interactivo de correlatividades con flechas y filtros por estado y título
 - La carga horaria semanal de cada materia
 - El programa y contenido adicional de cada materia que voy cursando
 - Mis notas finales y promedio general
-- Una opción que te permite desestimar el CBC del plan de estudios
+- CBC incluido por defecto en los cálculos, con opción para excluirlo
+
+## Tests
+
+Este proyecto no utiliza tests automatizados.
 
 ## Autor ✒️
 

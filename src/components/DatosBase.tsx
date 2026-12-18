@@ -1,51 +1,117 @@
-import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
-import { materias } from "../utils/materias";
+import { Dispatch, SetStateAction, useMemo } from "react";
+import { esCBC, materias } from "../utils/materias";
 
-export default function DatosBase({ incluirCBC, setIncluirCBC }: { readonly incluirCBC: boolean, readonly setIncluirCBC: Dispatch<SetStateAction<boolean>>}) {
-  const [promedio, setPromedio] = useState(0);
-  const [progreso, setProgreso] = useState(0);
-  const pProgressRef = useRef<HTMLDivElement>(null);
+interface DatosBaseProps {
+  readonly incluirCBC: boolean;
+  readonly setIncluirCBC: Dispatch<SetStateAction<boolean>>;
+}
 
-  useEffect(() => {
-    const listaMaterias = incluirCBC ? materias : materias.filter(materia => materia.id >= 2);
-    const listaMateriasAprobadas = listaMaterias.filter(materia => materia.nota != null);
+export default function DatosBase({ incluirCBC, setIncluirCBC }: DatosBaseProps) {
+  const stats = useMemo(() => {
+    const scoped = incluirCBC ? materias : materias.filter((m) => !esCBC(m));
+    const aprobadas = scoped.filter((m) => m.nota != null);
+    const promedio =
+      aprobadas.length > 0
+        ? aprobadas.reduce((acc, m) => acc + (m.nota ?? 0), 0) / aprobadas.length
+        : 0;
+    const progresoLicenciatura =
+      scoped.length > 0 ? (aprobadas.length / scoped.length) * 100 : 0;
 
-    const promedio = listaMateriasAprobadas.reduce((acc, materia) => acc + (materia.nota ?? 0), 0) / listaMateriasAprobadas.length;
-    setPromedio(promedio);
+    const bachillerScoped = scoped.filter((m) => m.esBachiller);
+    const bachillerAprobadas = bachillerScoped.filter((m) => m.nota != null);
+    const progresoBachiller =
+      bachillerScoped.length > 0
+        ? (bachillerAprobadas.length / bachillerScoped.length) * 100
+        : 0;
 
-    const pProgres = pProgressRef.current;
-    if (pProgres) {
-      const progreso = (listaMateriasAprobadas.length / listaMaterias.length) * 100;
-      pProgres.style.width = `${progreso}%`;
-      setProgreso(progreso);
-    }
+    return {
+      promedio,
+      aprobadasCount: aprobadas.length,
+      totalCount: scoped.length,
+      progresoLicenciatura,
+      bachillerAprobadasCount: bachillerAprobadas.length,
+      bachillerTotalCount: bachillerScoped.length,
+      progresoBachiller,
+    };
   }, [incluirCBC]);
 
   return (
-    <>
-    <div className="flex flex-col sm:flex-row justify-between items-center my-6">
-      <p className="font-semibold mb-2 sm:mb-0">Promedio general:{" "}<span className="text-green-400">{promedio.toFixed(2)}</span></p>
-      <div className="flex items-center">
-        <label htmlFor="prom" className="flex items-center cursor-pointer">
-          <div className="relative">
-            <input type="checkbox" id="prom" className="sr-only" checked={incluirCBC} onChange={() => setIncluirCBC(!incluirCBC)} />
-            <div className={`block w-12 h-6 rounded-full transition-colors duration-300 ease-in-out ${incluirCBC ? 'bg-blue-600' : 'bg-gray-600'}`}>
-            </div>
-            <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform duration-300 ease-in-out ${incluirCBC && 'transform translate-x-6'}`}>
-            </div>
-          </div>
-          <span className="ml-3 text-sm">Incluir el CBC en los cálculos</span>
-        </label>
-      </div>
-    </div>
+    <section
+      aria-label="Resumen académico"
+      className="my-6 flex flex-col gap-5 border-y border-[#23272E] py-4 md:flex-row md:items-center md:justify-between"
+    >
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div>
+          <p className="text-xs text-[#9AA0A6]">Promedio</p>
+          <p className="mt-0.5 text-2xl font-semibold tabular-nums text-[#6FD09C]">
+            {stats.promedio.toFixed(2)}
+          </p>
+        </div>
 
-    <div>
-      <div className="w-full bg-gray-700 rounded-full h-2.5">
-        <div ref={pProgressRef} className="bg-blue-500 h-2.5 rounded-full transition-all duration-500 ease-out">
+        <div className="min-w-[165px]">
+          <div className="flex items-baseline justify-between gap-3 text-xs">
+            <span className="text-[#9AA0A6]">Licenciatura</span>
+            <span className="tabular-nums text-[#E8EAED]">
+              {stats.aprobadasCount}/{stats.totalCount} ·{" "}
+              {stats.progresoLicenciatura.toFixed(1)}%
+            </span>
+          </div>
+          <div
+            role="progressbar"
+            aria-label="Progreso de Licenciatura"
+            aria-valuenow={Math.round(stats.progresoLicenciatura)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#23272E]"
+          >
+            <div
+              className="h-full rounded-full bg-[#5CC28C] transition-all duration-300 ease-out"
+              style={{ width: `${stats.progresoLicenciatura}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="min-w-[165px]" title="Título intermedio">
+          <div className="flex items-baseline justify-between gap-3 text-xs">
+            <span className="text-[#78B4EA]">Bachiller</span>
+            <span className="tabular-nums text-[#E8EAED]">
+              {stats.bachillerAprobadasCount}/{stats.bachillerTotalCount} ·{" "}
+              {stats.progresoBachiller.toFixed(1)}%
+            </span>
+          </div>
+          <div
+            role="progressbar"
+            aria-label="Progreso del título intermedio de Bachiller"
+            aria-valuenow={Math.round(stats.progresoBachiller)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#23272E]"
+          >
+            <div
+              className="h-full rounded-full bg-[#5B9BD5] transition-all duration-300 ease-out"
+              style={{ width: `${stats.progresoBachiller}%` }}
+            />
+          </div>
         </div>
       </div>
-      <p className="text-center mt-2">{progreso.toFixed(2)}% completado</p>
-    </div>
-    </>
-  )
+
+      <label
+        htmlFor="incluir-cbc"
+        className="inline-flex items-center gap-2.5 cursor-pointer select-none self-start md:self-center"
+      >
+        <span className="relative inline-flex items-center">
+          <input
+            type="checkbox"
+            id="incluir-cbc"
+            className="sr-only peer"
+            checked={incluirCBC}
+            onChange={() => setIncluirCBC((prev) => !prev)}
+          />
+          <span className="block h-5 w-9 rounded-full border border-[#303640] bg-[#1A1E24] transition-colors peer-checked:border-[#5B9BD5] peer-checked:bg-[#23486A] peer-focus-visible:ring-2 peer-focus-visible:ring-[#5B9BD5] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#121417]" />
+          <span className="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-[#E8EAED] transition-transform peer-checked:translate-x-4" />
+        </span>
+        <span className="text-sm text-[#E8EAED]">Incluir CBC</span>
+      </label>
+    </section>
+  );
 }

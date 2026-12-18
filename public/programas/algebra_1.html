@@ -1,22 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/img/IconMath.svg">
-  <title>Programa álgebra 1</title>
+  <title>Programa Álgebra I</title>
   <style>
     body {
-      padding: 0.5rem;
+      margin: 0;
+      padding: 2.5rem 1.25rem;
+      background-color: #121417;
+      color: #E8EAED;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: #8ECAE6;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .back-link:focus-visible {
+      outline: 2px solid #8ECAE6;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #F1F3F5;
+    }
+    ol {
+      margin: 0;
+      padding-left: 1.35rem;
     }
     li {
-      font-size: 1.2rem;
-      margin: 1rem 0;
+      font-size: 1.05rem;
+      padding: 1rem 0;
+      border-top: 1px solid #2A3038;
+      color: #D7D5CE;
+    }
+    li:last-child {
+      border-bottom: 1px solid #2A3038;
     }
   </style>
 </head>
 <body>
-  <h1>Álgebra I</h1>
+  <main>
+    <a class="back-link" href="/">← Volver al plan de estudios</a>
+    <h1>Álgebra I</h1>
 
   <ol>
     <li>Conjuntos, relaciones y funciones: Conjuntos: definiciones, pertenencia, contenciones, operaciones (unión, intersección, diferencia).  Leyes de De Morgan. Cardinal de conjuntos finitos. Tablas de verdad y relación con lógica proposicional. Igualdad de conjuntos (diagramas de Venn, tablas). Producto cartesiano. Conjunto de Partes (y su cardinal para cjtos finitos). Relaciones: definición, su representación como grafos.  Relaciones de orden y equivalencia. Clases de equivalencia. Clausura transitiva. Funciones: Definición. Composición. Funciones inyectivas, sobreyectivas, biyectiva, inversa. Cuantificadores: noción intuitiva.</li>
@@ -27,5 +70,6 @@
 
     <li>Polinomios con coeficientes en un cuerpo: Cuerpos. Definición y ejemplos, Q, R, C, Z/pZ. Anillo de polinomios K[x]: generalidades (suma, producto, unidades), grado, divisibilidad, irreducibles y compuestos,  algoritmo de división. Paralelismo con Z: Máximo común divisor, algoritmo de Euclides, coprimos. Factorización única.  Aspecto funcional: Evaluacion de polinomios (def y algoritmos). Raíces. Teorema del resto. Resolución de cuadraticas en K[X]. Multiplicidad. Equivalencias. Cota para el número de raíces con multiplicidad sobre un cuerpo. C[X]: Repaso del cuerpo C, coordenadas polares, fórmulas de Moivre. Raíces/factorizacion de X^n – z en C[x]. Grupo de raíces de la unidad. Teorema Fundamental del Algebra, irreducibles de C[X].  R[X]: Raíces complejas no reales de polinomios reales.  Factorización en R[X]. Q[X]: Teorema de Gauss para calcular raíces racionales. Ejemplos de factorización en K[X] para distintos K. Criterios de irreducibilidad sobre Q y algoritmos de factorización sobre los distintos cuerpos.</li>
   </ol>
+  </main>
 </body>
 </html>
